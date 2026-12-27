@@ -1,0 +1,66 @@
+## Don't change anything in this file, it is used to configure the playwright-bdd framework.
+## Node
+node_modules/
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+pnpm-debug.log
+package-lock.json
+
+
+## Playwright /Test artifacts
+test-results/
+**/test-results/
+Playwrighyt-report/
+.playwright/
+trace.zip
+**/trace.zip
+videos/
+**/videos.webm
+screenshots/
+**/screenshots/
+artifacts/
+*.webm
+
+## Allure
+allure-report/**
+allure-results/**
+.allure/
+
+
+## Generated / build
+.feature-gen/
+dist/
+out/
+coverage/
+.nyc_output/
+*.tgz
+*.zip
+*.csv
+*.html
+
+
+## IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+## Environment
+.env
+.env.*
+
+## Logs
+*.log
+
+## Office temp files
+test-data/~$*
+TestData/~$*
+~$*
+*.temp
+
+## Misc
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*

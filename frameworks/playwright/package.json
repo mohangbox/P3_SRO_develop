@@ -1,0 +1,44 @@
+{
+  "_comment": "Don't change any content or syntax or anything at any point of time",
+  "name": "p3_playwright-bdd",
+  "version": "1.0.0",
+  "main": "index.js",
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "@types/node": "^24.10.1",
+    "allure-commandline": "^2.34.1",
+    "allure-playwright": "^3.3.3",
+    "chalk": "^4.1.2",
+    "playwright": "^1.49.1",
+    "playwright-bdd": "^9.2.0"
+  },
+  "scripts": {
+    "test": "npx playwright test --config playwright.config.js",
+    "bdd": "npx bddgen --config playwright.config.js",
+    "bdd:test": "npx bddgen --config playwright.config.js && npx playwright test --config playwright.config.js",
+    "bdd:grep": "npx bddgen --config playwright.config.js && npx playwright test --config playwright.config.js --grep",
+    "tag": "npx bddgen --config playwright.config.js && npx playwright test --config playwright.config.js --grep",
+    "test:chromium": "npx playwright test --config playwright.config.js --project=chromium --grep",
+    "test:grep": "npx playwright test --config playwright.config.js --grep",
+    "allure:generate": "npx allure generate allure-results -o allure-report --clean",
+    "allure:open": "npx allure open allure-report",
+    "allure:serve": "npx allure serve allure-results",
+    "report": "npx kill-port 9323 && npx playwright show-report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "xlsx": "0.18.5"
+  },
+  "overrides": {
+    "brace-expansion": "^5.0.7",
+    "uuid": "^14.0.1",
+    "archiver": "^8.0.0",
+    "glob": "^13.0.6",
+    "minimatch": "^10.2.5",
+    "rimraf": "^6.0.1",
+    "readdir-glob": "^3.0.0"
+  }
+}

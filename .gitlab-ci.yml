@@ -1,0 +1,16 @@
+variables:
+  SPIDER_DOMAIN: "p3"
+  SPIDER_PWROOT: "tests"
+  SPIDER_AUTO_RUN_SUITE: "true"
+  SPIDER_TEST_SUITE_PK: "" # Required in order for job to run
+
+stages:
+  - build
+  - test
+
+include:
+  - project: grp-pc-qed-spider/pc-qed-e2e-spider-runner-tf
+    file:
+      - 'spider-pipelines/spider-s3-publish.yml'
+      - 'spider-pipelines/spider-test-run.yml'
+    ref: 'v4-latest'
