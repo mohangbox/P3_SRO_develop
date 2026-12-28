@@ -9,6 +9,7 @@ Feature: CreateLead
     Given I read test data for test case <TestCase>
     Given User should access and opens application url using 'Manager' role
     Given 'Manager' logs into Application
+    Then The user lands on the user landing page and displays the Welcome message
     
     Examples:
       | TestCase                |
@@ -20,6 +21,7 @@ Feature: CreateLead
     Given I read test data for test case <TestCase>
     Given User should access and opens application url using 'User' role
     Given 'User' logs into Application
+    Then The user lands on the user landing page and displays the Welcome message
 
     Examples:
       | TestCase                |

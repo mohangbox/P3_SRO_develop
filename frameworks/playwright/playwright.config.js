@@ -20,8 +20,8 @@ const testDir = defineBddConfig({
 export default defineConfig({
   testDir,
   timeout: 1000 * 1000, //Force a single worker to avoid parallel browser runs during smoke tests.
-  workers: 1, //Run tests in sequentially within the single worker to reduce flakiness.
-  fullyParallel: false,
+  workers: 2, //Run tests in sequentially within the single worker to reduce flakiness.
+  fullyParallel: true,
   retries: process.env.CI ? 3 : 0,
   navigationTimeout: 45000,
   expect: {
