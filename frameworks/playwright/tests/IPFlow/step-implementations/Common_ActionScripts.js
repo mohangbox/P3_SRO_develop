@@ -5,7 +5,7 @@ const testDataHandler = require('../scripts/testDataHandler').dataHandlerInstanc
 class CommonActionScripts {
 
     async logindirectlyUsingBrowserCookies(page, role) {
-        let sRole=role;
+        let sRole = role;
         await testDataHandler.readSpecificUserIDTestData(sRole);
         let applicationUrl = await testDataHandler.getApplicationURL();
         console.log("* * * Accessing Application URL : " + applicationUrl + " using Role : " + sRole + " * * *");
@@ -25,6 +25,11 @@ class CommonActionScripts {
             await login_Ext.passwordInput.fill(sPwd);
             await login_Ext.loginButton.waitFor({ state: 'visible', timeout: 10000 });
             await login_Ext.loginButton.click();
+            if (await login_Ext.loginButton.isVisible({ timeout: 5000 })) {
+                console.error("* * * Successfully logged into the application * * *");
+            } else {
+                console.error("* * * Login failed. Please check the credentials or application status. * * *");
+            }
         } catch (error) {
             console.error("Error occurred while logging into the application: ", error);
             throw error;

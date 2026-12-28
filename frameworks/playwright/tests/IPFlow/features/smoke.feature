@@ -10,8 +10,6 @@ Feature: CreateLead
     Given User should access and opens application url using 'Manager' role
     Given 'Manager' logs into Application
     
-
-
     Examples:
       | TestCase                |
       | TC001_E2E_Demo_TestLead |
@@ -22,7 +20,6 @@ Feature: CreateLead
     Given I read test data for test case <TestCase>
     Given User should access and opens application url using 'User' role
     Given 'User' logs into Application
-
 
     Examples:
       | TestCase                |
