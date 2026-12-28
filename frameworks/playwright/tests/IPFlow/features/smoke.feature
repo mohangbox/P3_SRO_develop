@@ -7,6 +7,9 @@ Feature: CreateLead
   @E2E_Demo_TestLead_TC001 @smokeTest01 @smokeTest
   Scenario Outline: TC001_E2E_Demo_TestLead
     Given I read test data for test case <TestCase>
+    Given User should access and opens application url using 'Manager' role
+    Given 'Manager' logs into Application
+    
 
 
     Examples:
@@ -14,9 +17,11 @@ Feature: CreateLead
       | TC001_E2E_Demo_TestLead |
 
 
-  @E2E_Demo_TestLead_TC002 @smokeTest02 @smokeTest01
+  @E2E_Demo_TestLead_TC002 @smokeTest02 @smokeTest
   Scenario Outline: TC002_E2E_Demo_TestLead
     Given I read test data for test case <TestCase>
+    Given User should access and opens application url using 'User' role
+    Given 'User' logs into Application
 
 
     Examples:

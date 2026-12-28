@@ -29,7 +29,7 @@ class DataHandler {
 
     async readingSpecificTestData(testCase) {
         console.log('* * * Filtering test data for test case:', testCase, '* * *');
-        filteredData = filteredData.filter((data) => data.TestCase === testCase);
+        filteredData = filteredData.filter((data) => (data.TestCase || data.testCase) === testCase);
         sGlobalTC = testCase;
         if (filteredData.length === 0) {
             console.warn('WARNING: No test data rows found for TestCase =', testCase);
@@ -94,6 +94,24 @@ class DataHandler {
         var workSheet = workBook.Sheets['UserIDs'] || workBook.Sheets[workBook.SheetNames[0]];
         var json_data = XLSX.utils.sheet_to_json(workSheet);
         filteredUserIDsTestData = json_data;
+    }
+
+    async getApplicationURL() {
+        if (!filteredUserIDsTestData || filteredUserIDsTestData.length === 0) {
+            await this.readUserIDsTestDataAll('UserIDs');
+        }
+
+        const applicationRow = filteredUserIDsTestData.find((data) =>
+            String(data.Role || '').replace(/\s+/g, '').toLowerCase() === 'application');
+        if (!applicationRow) {
+            throw new Error("No UserIDs row found for role 'Application'.");
+        }
+
+        const applicationUrl = String(applicationRow.ApplicationURL || '').trim();
+        if (!applicationUrl) {
+            throw new Error("ApplicationURL is empty for role 'Application' in UserIDs.xlsx.");
+        }
+        return applicationUrl;
     }
 
     async readSpecificUserIDTestData(role) {
