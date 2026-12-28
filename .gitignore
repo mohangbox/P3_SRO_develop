@@ -64,3 +64,5 @@ TestData/~$*
 npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*
+frameworks/playwright/playwright-report/*
+frameworks/playwright/.features-gen/*
