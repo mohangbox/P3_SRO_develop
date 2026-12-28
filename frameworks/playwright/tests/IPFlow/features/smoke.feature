@@ -10,6 +10,7 @@ Feature: CreateLead
     Given User should access and opens application url using 'Manager' role
     Given 'Manager' logs into Application
     Then The user lands on the user landing page and displays the Welcome message
+    When The user clicks the CRMSFA link on the user landing page to open the CRM application
     
     Examples:
       | TestCase                |
@@ -22,6 +23,7 @@ Feature: CreateLead
     Given User should access and opens application url using 'User' role
     Given 'User' logs into Application
     Then The user lands on the user landing page and displays the Welcome message
+    When The user clicks the CRMSFA link on the user landing page to open the CRM application
 
     Examples:
       | TestCase                |

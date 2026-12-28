@@ -20,3 +20,14 @@ Given('{string} logs into Application', async ({ page }, role) => {
   await commonActionScripts.loginToApplication(page, sUserID, sUserPwd);
   console.log(" ");
 });
+
+Given('I read state data from Common Selection', async ({ }) => {
+  await testDataHandler.readCommonSelectionDataAll();
+  await testDataHandler.readActiveCommonSelection();
+  console.log(" ");
+});
+
+When('IP select date quote needed in policy info screen', async ({ page }) => {
+  await commonActionScripts.enteringQuoteDatePolicyInfo(page);
+  console.log(" ");
+});
