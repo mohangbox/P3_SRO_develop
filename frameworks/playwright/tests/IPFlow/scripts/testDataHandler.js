@@ -309,16 +309,16 @@ class DataHandler {
         }
     }
 
-    async getCommonSelectionData(fieldName) {
+    async getCommonSelectionDataByLocation(fieldName) {
         try {
             if (!filteredActiveCommonSelectionByLocation || filteredActiveCommonSelectionByLocation.length === 0) {
-                throw new Error('Active Common Selection not loaded. Call readActiveCommonSelection() first.');
+                throw new Error('Location-specific Common Selection not loaded. Call readCommonSelectionByLocation(locationName) first.');
             }
 
             var commonSelectionRow = filteredActiveCommonSelectionByLocation[0];
 
             if (!(fieldName in commonSelectionRow)) {
-                console.warn(`WARNING: Field '${fieldName}' not found in location-basedCommon Selection. Available fields: ${Object.keys(commonSelectionRow).join(', ')}`);
+                console.warn(`WARNING: Field '${fieldName}' not found in location-based Common Selection. Available fields: ${Object.keys(commonSelectionRow).join(', ')}`);
                 return undefined;
             }
             const fieldValue = commonSelectionRow[fieldName];
