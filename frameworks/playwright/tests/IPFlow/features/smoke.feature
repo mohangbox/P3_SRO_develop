@@ -12,6 +12,7 @@ Feature: CreateLead
     Then The user lands on the user landing page and displays the Welcome message
     When The user clicks the CRMSFA link on the user landing page to open the CRM application
     When The user clicks the Create Lead link in the CRM application and navigates to the Create Lead page
+    When The user fills the Create Lead form with the lead details
 
     Examples:
       | TestCase                |
@@ -26,6 +27,7 @@ Feature: CreateLead
     Then The user lands on the user landing page and displays the Welcome message
     When The user clicks the CRMSFA link on the user landing page to open the CRM application
     When The user clicks the Create Lead link in the CRM application and navigates to the Create Lead page
+    When The user fills the Create Lead form with the lead details
 
     Examples:
       | TestCase                |

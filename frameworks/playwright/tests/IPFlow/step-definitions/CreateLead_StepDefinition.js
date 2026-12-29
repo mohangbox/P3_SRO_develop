@@ -9,3 +9,8 @@ When('The user clicks the Create Lead link in the CRM application and navigates 
   await createLeadActionScripts.clickCreateLead(page);
   console.log(' ');
 });
+
+When('The user fills the Create Lead form with the lead details', async ({ page }) => {
+  await createLeadActionScripts.fillCreateLeadForm(page);
+  console.log(' ');
+});

@@ -35,7 +35,7 @@ export default defineConfig({
     [path.join(__dirname, "tests/scripts/videoRenameReporter.js")],
   ],
   use: {
-    headless: true,
+    headless: false,
     browserName: "chromium",
     channel: "chrome",
     viewport: { width: 1920, height: 1080 },

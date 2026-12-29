@@ -23,7 +23,7 @@ class User_ActionScripts {
       console.log('* * * This function is to open CRMSFA from the user landing page * * *');
       await expect(screen.user_CrmsfaLink).toBeVisible({ timeout: 50000 });
       await screen.user_CrmsfaLink.waitFor({ state: 'visible', timeout: 50000 });
-      await screen.user_CrmsfaLink.click({ noWaitAfter: true });
+      await screen.user_CrmsfaLink.click();
       console.log('* * * CRMSFA link clicked * * *');
       await expect(page).toHaveURL(/\/crmsfa\/control\/main(?:\?|$)/, { timeout: 30000 });
       console.log('* * * CRMSFA destination URL validated * * *');
