@@ -41,6 +41,7 @@ class CreateLead_Ext {
     this.createLead_PostalCode = page.locator('#createLeadForm_generalPostalCode');
     this.createLead_Country = page.locator('#createLeadForm_generalCountryGeoId');
     this.createLead_PostalCodeExt = page.locator('#createLeadForm_generalPostalCodeExt');
+    this.createLead_SubmitBtn = page.getByRole('button', { name: 'Create Lead', exact: true });
   }
 }
 module.exports = CreateLead_Ext;
