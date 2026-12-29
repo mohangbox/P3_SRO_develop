@@ -1,4 +1,5 @@
 "use strict";
+const { expect } = require("@playwright/test");
 const Login_Ext = require('../pages/login_Ext.js');
 const testDataHandler = require('../scripts/testDataHandler').dataHandlerInstance;
 
@@ -25,9 +26,14 @@ class CommonActionScripts {
             await login_Ext.passwordInput.fill(sPwd);
             await login_Ext.loginButton.waitFor({ state: 'visible', timeout: 10000 });
             await login_Ext.loginButton.click();
-            if (await login_Ext.loginButton.isVisible()) {
-                throw new Error("Login failed. Please check the credentials or application status.");
-            }
+            await expect.poll(
+                () => login_Ext.loginButton.isVisible(),
+                {
+                    message: "Wait for login button to disappear after successful login",
+                    timeout: 15000,
+                    intervals: [100, 250, 500, 1000],
+                }
+            ).toBe(false);
             console.log("* * * Successfully logged into the application * * *");
         } catch (error) {
             console.error("Error occurred while logging into the application: ", error);
