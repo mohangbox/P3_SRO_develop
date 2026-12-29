@@ -20,8 +20,8 @@ const testDir = defineBddConfig({
 export default defineConfig({
   testDir,
   timeout: 1000 * 1000, //Force a single worker to avoid parallel browser runs during smoke tests.
-  workers: 2, //Run tests in sequentially within the single worker to reduce flakiness.
-  fullyParallel: true,
+  workers: 1, //Run tests in sequentially within the single worker to reduce flakiness.
+  fullyParallel: false,
   retries: process.env.CI ? 3 : 0,
   navigationTimeout: 45000,
   expect: {
@@ -35,7 +35,7 @@ export default defineConfig({
     [path.join(__dirname, "tests/scripts/videoRenameReporter.js")],
   ],
   use: {
-    headless: false,
+    headless: true,
     browserName: "chromium",
     channel: "chrome",
     viewport: { width: 1920, height: 1080 },

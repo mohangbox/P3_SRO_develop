@@ -11,7 +11,8 @@ Feature: CreateLead
     Given 'Manager' logs into Application
     Then The user lands on the user landing page and displays the Welcome message
     When The user clicks the CRMSFA link on the user landing page to open the CRM application
-    
+    When The user clicks the Create Lead link in the CRM application and navigates to the Create Lead page
+
     Examples:
       | TestCase                |
       | TC001_E2E_Demo_TestLead |
@@ -24,6 +25,7 @@ Feature: CreateLead
     Given 'User' logs into Application
     Then The user lands on the user landing page and displays the Welcome message
     When The user clicks the CRMSFA link on the user landing page to open the CRM application
+    When The user clicks the Create Lead link in the CRM application and navigates to the Create Lead page
 
     Examples:
       | TestCase                |

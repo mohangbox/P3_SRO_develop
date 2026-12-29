@@ -25,11 +25,10 @@ class CommonActionScripts {
             await login_Ext.passwordInput.fill(sPwd);
             await login_Ext.loginButton.waitFor({ state: 'visible', timeout: 10000 });
             await login_Ext.loginButton.click();
-            if (await login_Ext.loginButton.isVisible({ timeout: 5000 })) {
-                console.error("* * * Successfully logged into the application * * *");
-            } else {
-                console.error("* * * Login failed. Please check the credentials or application status. * * *");
+            if (await login_Ext.loginButton.isVisible()) {
+                throw new Error("Login failed. Please check the credentials or application status.");
             }
+            console.log("* * * Successfully logged into the application * * *");
         } catch (error) {
             console.error("Error occurred while logging into the application: ", error);
             throw error;
