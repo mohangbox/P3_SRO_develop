@@ -203,22 +203,35 @@ class CreateLead_ActionScripts {
       console.log('* * * Postal Code entered as: ' + generalPostalCode + ' * * *');
       const generalCountryGeoId = await testDataHandler.getTestData('generalCountryGeoId');
       await screen.createLead_Country.waitFor({ state: 'visible', timeout: 30000 });
+      const generalStateProvinceGeoId = await testDataHandler.getTestData('generalStateProvinceGeoId');
+      const stateProvinceOption = screen.createLead_StateProvince.getByRole('option', { name: String(generalStateProvinceGeoId), exact: true });
+      await expect(stateProvinceOption).toHaveCount(1, { timeout: 15000 });
+      const previousStateProvinceOption = await stateProvinceOption.elementHandle();
+      if (!previousStateProvinceOption) {
+        throw new Error('State/Province option was not available before selecting the country.');
+      }
       const countryValues = await screen.createLead_Country.selectOption({ label: String(generalCountryGeoId) });
       await expect(screen.createLead_Country).toHaveValue(countryValues[0]);
       console.log('* * * Country selected as: ' + generalCountryGeoId + ' * * *');
+      await expect.poll(
+        () => previousStateProvinceOption.evaluate(option => option.isConnected),
+        {
+          message: 'Wait for State/Province options to refresh after selecting the country',
+          timeout: 15000,
+          intervals: [100, 250, 500, 1000],
+        }
+      ).toBe(false);
       const generalPostalCodeExt = await testDataHandler.getTestData('generalPostalCodeExt');
       await screen.createLead_PostalCodeExt.waitFor({ state: 'visible', timeout: 30000 });
       await screen.createLead_PostalCodeExt.fill(String(generalPostalCodeExt));
       expect(await screen.createLead_PostalCodeExt.inputValue()).toBe(String(generalPostalCodeExt));
       console.log('* * * Zip/Postal Code Extension entered as: ' + generalPostalCodeExt + ' * * *');
-      const generalStateProvinceGeoId = await testDataHandler.getTestData('generalStateProvinceGeoId');
       await screen.createLead_StateProvince.waitFor({ state: 'visible', timeout: 30000 });
       await expect(screen.createLead_StateProvince).toBeEnabled({ timeout: 15000 });
       await expect(screen.createLead_StateProvince.getByRole('option', { name: String(generalStateProvinceGeoId), exact: true })).toHaveCount(1, { timeout: 15000 });
       const stateValues = await screen.createLead_StateProvince.selectOption({ label: String(generalStateProvinceGeoId) });
       await expect(screen.createLead_StateProvince).toHaveValue(stateValues[0]);
       console.log('* * * State/Province selected as: ' + generalStateProvinceGeoId + ' * * *');
-      await expect(screen.createLead_StateProvince).toHaveValue(stateValues[0]);
       await screen.createLead_SubmitBtn.waitFor({ state: 'visible', timeout: 50000 });
       await screen.createLead_SubmitBtn.click({ timeout: 60000 });
       console.log('* * * Create Lead button clicked * * *');
